@@ -1,4 +1,5 @@
 * [[Home]]
 * [[Design Discussions]]
   * [[Custom Tag Implementation]]
+  * [[Moving Tags to Astropy]]
 * [[Release Process]]
