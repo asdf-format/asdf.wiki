@@ -3,3 +3,4 @@
   * [[Custom Tag Implementation]]
   * [[Moving Tags to Astropy]]
 * [[Release Process]]
+* [[Documentation Improvements]]
