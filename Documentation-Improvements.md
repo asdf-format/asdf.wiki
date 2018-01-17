@@ -11,6 +11,7 @@ Here is a brainstorm of topics that should be included in documentation improvem
 * Overview of how ASDF-in-FITS works (including documentation of new ASDF HDU)
 * Documentation of standalone tool functionality
 * Explain new options for warning control
+* Give examples of the new external array tag
 
 This probably belongs in the standard documentation:
 * Detailed explanation of schema versioning and associated behavior
