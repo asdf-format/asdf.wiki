@@ -2,5 +2,6 @@
 * [[Design Discussions]]
   * [[Custom Tag Implementation]]
   * [[Moving Tags to Astropy]]
+  * [[Tag Versioning Overview]]
 * [[Release Process]]
 * [[Documentation Improvements]]
