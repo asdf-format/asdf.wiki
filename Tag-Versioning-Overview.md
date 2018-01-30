@@ -10,3 +10,6 @@ ASDF metadata is represented using YAML, which natively has analogues for basic 
 
 However, it is often useful or necessary for ASDF to serialize more complicated Python types. In these cases, we must explicitly tell ASDF how a given object should be represented in YAML, and how a YAML representation can be reconstructed into an instance of the original object.
 
+Notes/outline for future work here:
+* Not only does ASDF serialize types, but files must be validated
+* Clarification of terminology: multiple meanings of "tag", "schema", "type", etc.
