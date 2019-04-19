@@ -20,4 +20,78 @@ Any ASDF implementation must be responsible for many aspects of parsing and crea
 
 ## YAML Parsing
 
+`asdf` uses a standard `yaml` implementation for writing the metadata tree. However, it implements custom dumper and loader classes in order to enable the tagging of custom types. The dumper and loader are fairly straightforward and involve the overriding of the `represent_data` and `construct_object` methods, respectively.
 
+```python
+class AsdfDumper(_yaml_base_dumper):
+    """
+    A specialized YAML dumper that understands "tagged basic Python
+    data types" as implemented in the `tagged` module.
+    """
+
+
+    def __init__(self, *args, **kwargs):
+        kwargs['default_flow_style'] = None
+        super().__init__(*args, **kwargs)
+
+
+    def represent_data(self, data):
+        node = super(AsdfDumper, self).represent_data(data)
+
+
+        tag_name = getattr(data, '_tag', None)
+        if tag_name is not None:
+            node.tag = tag_name
+
+
+        return node
+```
+([link](https://github.com/spacetelescope/asdf/blob/9e2fc94d08f3e51ea239cbecda18ff850b43c4f7/asdf/yamlutil.py#L72-L89))
+
+```python
+class AsdfLoader(_yaml_base_loader):
+    """
+    A specialized YAML loader that can construct "tagged basic Python
+    data types" as implemented in the `tagged` module.
+    """
+    ignore_version_mismatch = False
+    def construct_object(self, node, deep=False):
+        tag = node.tag
+        if node.tag in self.yaml_constructors:
+            return super(AsdfLoader, self).construct_object(node, deep=False)
+        data = _yaml_to_base_type(node, self)
+        tag = self.ctx.type_index.fix_yaml_tag(
+            self.ctx, tag, self.ignore_version_mismatch)
+        data = tagged.tag_object(tag, data)
+        return data# 
+```
+([link](https://github.com/spacetelescope/asdf/blob/9e2fc94d08f3e51ea239cbecda18ff850b43c4f7/asdf/yamlutil.py#L149-L163))
+
+When reading the YAML tree, custom types are not immediately converted. Instead, each basic node in the parsed YAML tree (consisting of scalar types, strings, lists, and dicts) is tagged by adding an attribute to the node. This is done by `asdf.tagged.tag_object`:
+
+```python
+def tag_object(tag, instance, ctx=None):
+    """
+    Tag an object by wrapping it in a ``Tagged`` instance.
+    """
+    if isinstance(instance, Tagged):
+        instance._tag = tag
+    elif isinstance(instance, dict):
+        instance = TaggedDict(instance, tag)
+    elif isinstance(instance, list):
+        instance = TaggedList(instance, tag)
+    elif isinstance(instance, str):
+        instance = TaggedString(instance)
+        instance._tag = tag
+    else:
+        from . import AsdfFile, yamlutil
+        if ctx is None:
+            ctx = AsdfFile()
+        try:
+            instance = yamlutil.custom_tree_to_tagged_tree(instance, ctx)
+        except TypeError:
+            raise TypeError("Don't know how to tag a {0}".format(type(instance)))
+        instance._tag = tag
+    return instance
+```
+([link](https://github.com/spacetelescope/asdf/blob/9e2fc94d08f3e51ea239cbecda18ff850b43c4f7/asdf/tagged.py#L97-L119))
