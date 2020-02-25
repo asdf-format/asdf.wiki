@@ -178,3 +178,7 @@ If your new version doesn't require any dependency changes, then you can skip st
 - Review the `about` section for changes.
 
 2. Following merge and the nightly build process, confirm that your new version of ASDF is available from the [conda-forge channel](https://anaconda.org/conda-forge/asdf).
+
+# Confirm successful readthedocs build
+
+TODO
