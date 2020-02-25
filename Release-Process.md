@@ -1,7 +1,180 @@
-TODO: add more detail. For now this is intended to be a reminder of responsibilities related to `conda-forge`
+# Prepare master for release
 
-* For every new release, update version and dependencies (if applicable) on `astroconda`: 
-https://github.com/astroconda/astroconda-contrib/blob/master/asdf/meta.yaml
+These steps should be undertaken on the master branch:
 
-* For every new release, update version, dependencies, and checksum on `conda-forge`. The checksum is the `sha256` digest of the source distribution, which is available [here](https://pypi.org/project/asdf/#files). Builds here will be used to populate the the `astropy` conda channel:
-https://github.com/conda-forge/asdf-feedstock/blob/master/recipe/meta.yaml
+1. Update the project changelog (CHANGES.rst in the repo root) and change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.
+
+2. Update the documentation changelog (docs/changes.rst) to add a `What's New in ASDF a.b.c?` section for this release.  Use the following template:
+
+```
+What's New in ASDF a.b.c?
+=========================
+
+The ASDF Standard is at vx.y.z.
+
+Changes include:
+
+* First change
+ 
+* ...
+
+```
+
+Filling in the appropriate versions and changes of note from the project changelog.
+
+3. Open a PR and merge the above changes to master.
+
+# Create/update the release branch
+
+If you're making a major or minor version release, then the release branch will not yet exist.  If you're releasing a patch version, then a release branch will already exist.  Select one of the next two sections accordingly.  The following steps assume that the spacetelescope/asdf remote is named `upstream`.
+
+## Major or minor version release
+
+1. Fetch and checkout the upstream master:
+
+```
+git fetch upstream
+git checkout upstream/master
+```
+
+2. Inspect the log to ensure that no commits have snuck in since your changelog updates:
+
+```
+git log
+```
+
+3.  Create a new release branch.  The name of the release branch should share the major and minor version of your release version, but the patch version should be `x`.  For example, when releasing `1.8.0`, name the branch `1.8.x`.
+
+```
+git checkout -b a.b.x
+```
+
+4. Push the branch to the upstream remote:
+
+```
+git push -u upstream HEAD
+```
+
+5. Travis should notice the new branch and run the tests.  Wait until the build passes before proceeding.
+
+## Patch release
+
+In the case of a patch release, the release branch will already exist.
+
+1. Checkout and freshen release branch (this assumes that your local branch is already tracking upstream/a.b.x):
+
+```
+git checkout a.b.x
+git pull
+```
+
+2. Cherry-pick relevant commits from master that should be included in the patch release (including the new changelog commit):
+
+```
+git cherry-pick ...
+```
+
+3. Push updates to the upstream remote:
+
+```
+git push upstream HEAD
+```
+
+Travis should notice the updated branch and run the tests.  Wait until the build passes before proceeding.
+
+# Create the release tag
+
+At this point, you should have the release branch checked out and ready to tag.
+
+1. Create an annotated tag with a name that matches your intended release:
+
+```
+git tag -a a.b.c -m "Tagging a.b.c"
+```
+
+2. Push the new tag to the upstream remote:
+
+```
+git push upstream a.b.c
+```
+
+# Publish to package indexes
+
+We publish the `asdf` package on PyPI, GitHub, astroconda, and conda-forge.
+
+## Publish to PyPI
+
+Before proceeding, you will need to install [twine](https://pypi.org/project/twine/).
+
+1. Checkout the tag to be released and ensure that the asdf-standard submodule is updated:
+
+```
+git checkout a.b.c
+git submodule update
+```
+
+2. Clean the directory to remove build artifacts and other such cruft:
+
+```
+git clean -fxd
+```
+
+3. Create the package:
+
+```
+python setup.py sdist --format=qztar
+```
+
+4. Upload the package to PyPI's test server:
+
+```
+twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
+
+5. Visit the [ASDF project page](https://test.pypi.org/project/asdf/) on the test server and confirm that the new version uploaded successfully.  There may be errors due to the package description failing to render.
+
+6. Upload the package to the main PyPI server:
+
+```
+twine upload dist/*
+```
+
+7. Visit the [ASDF project page](https://pypi.org/project/asdf/) and confirm that the new version uploaded successfully.
+
+## Publish to GitHub releases
+
+1. Visit the ASDF repository's [releases page](https://github.com/spacetelescope/asdf/releases).  You should see the new tag for your release version listed at the top, without a link or description.
+
+2. Click [Draft a new release](https://github.com/spacetelescope/asdf/releases/new).
+
+3. Select the existing tag, and title the release the same as the tag (i.e., a.b.c).
+
+4. Copy your new `What's New in ASDF a.b.c` section from the docs to the description field.  Change any formatting from reStructuredText to markdown.
+
+5. Press the `Publish release` button.
+
+## Publish to astroconda
+
+1. Open a PR against the [astroconda-contrib](https://github.com/astroconda/astroconda-contrib) repository with the following updates to the [asdf metadata file](https://github.com/astroconda/astroconda-contrib/blob/master/asdf/meta.yaml):
+
+- Update the `version` variable near the top of the file to match your new tag/version.
+
+- Compare the build and run requirements to asdf's setup.py, updating dependency versions and adding or removing dependencies as needed.
+
+2. Following merge and the nightly build process, confirm that your new version of ASDF is available from the [astroconda channel](https://ssb.stsci.edu/astroconda/).
+
+## Publish to conda-forge
+
+If your new version doesn't require any dependency changes, then you can skip step 1 -- the `regro-cf-autotick-bot` bot will automaticaly create a PR with updated `version` and `hash_value` variables.
+
+1. Open a PR against the [asdf-feedstock](https://github.com/conda-forge/asdf-feedstock) repository with the following updates to the [asdf metadata file](https://github.com/conda-forge/asdf-feedstock/blob/master/recipe/meta.yaml):
+
+- Update the `version` variable near the top of the file to match your new tag/version.
+
+- Update the `hash_value` variable to match the SHA-256 hash of your new version's PyPI distribution archive (available from the PyPI [Download files](https://pypi.org/project/asdf/#files) page).
+
+- Compare the build and run requirements to asdf's setup.py, updating dependency versions and adding or removing dependencies as needed.
+
+- Review the `about` section for changes.
+
+2. Following merge and the nightly build process, confirm that your new version of ASDF is available from the [conda-forge channel](https://anaconda.org/conda-forge/asdf).
