@@ -181,4 +181,4 @@ If your new version doesn't require any dependency changes, then you can skip st
 
 # Confirm successful readthedocs build
 
-TODO
+New tags on the repository should provoke a readthedocs build that automatically activates and builds the new version, and sets those new docs as the default.  Confirm that the [asdf readthedocs home](https://asdf.readthedocs.io) shows your new `What's New in ASDF a.b.c?` section.
