@@ -100,7 +100,7 @@ At this point, you should have the release branch checked out and ready to tag.
 1. Create an annotated tag with a name that matches your intended release:
 
 ```
-$ git tag -a a.b.c -m "Tagging a.b.c"
+$ git tag -a a.b.c -m "Tagging a.b.c release on a.b.x release branch"
 ```
 
 2. Push the new tag to the upstream remote:
@@ -117,6 +117,16 @@ The `stable` branch points to the latest official release of asdf.  If the curre
 $ git checkout stable
 $ git reset --hard a.b.c
 $ git push upstream stable --force
+```
+
+# Tag master for further development (if necessary)
+
+If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version.
+
+```
+$ git fetch upstream
+$ git checkout upstream/master
+$ git tag -a a.b.d-dev -m "Tagging a.b.d-dev on master"
 ```
 
 # Publish to package indexes
