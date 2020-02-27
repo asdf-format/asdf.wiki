@@ -35,26 +35,26 @@ If you're making a major or minor version release, then the release branch will 
 1. Fetch and checkout the upstream master:
 
 ```
-git fetch upstream
-git checkout upstream/master
+$ git fetch upstream
+$ git checkout upstream/master
 ```
 
 2. Inspect the log to ensure that no commits have snuck in since your changelog updates:
 
 ```
-git log
+$ git log
 ```
 
 3.  Create a new release branch.  The name of the release branch should share the major and minor version of your release version, but the patch version should be `x`.  For example, when releasing `1.8.0`, name the branch `1.8.x`.
 
 ```
-git checkout -b a.b.x
+$ git checkout -b a.b.x
 ```
 
 4. Push the branch to the upstream remote:
 
 ```
-git push -u upstream HEAD
+$ git push -u upstream HEAD
 ```
 
 5. Travis should notice the new branch and run the tests.  Wait until the build passes before proceeding.
@@ -66,20 +66,20 @@ In the case of a patch release, the release branch will already exist.
 1. Checkout and freshen release branch (this assumes that your local branch is already tracking upstream/a.b.x):
 
 ```
-git checkout a.b.x
-git pull
+$ git checkout a.b.x
+$ git pull
 ```
 
 2. Cherry-pick relevant commits from master that should be included in the patch release (including the new changelog commit):
 
 ```
-git cherry-pick ...
+$ git cherry-pick ...
 ```
 
 3. Push updates to the upstream remote:
 
 ```
-git push upstream HEAD
+$ git push upstream HEAD
 ```
 
 Travis should notice the updated branch and run the tests.  Wait until the build passes before proceeding.
@@ -91,13 +91,23 @@ At this point, you should have the release branch checked out and ready to tag.
 1. Create an annotated tag with a name that matches your intended release:
 
 ```
-git tag -a a.b.c -m "Tagging a.b.c"
+$ git tag -a a.b.c -m "Tagging a.b.c"
 ```
 
 2. Push the new tag to the upstream remote:
 
 ```
-git push upstream a.b.c
+$ git push upstream a.b.c
+```
+
+# Maintain the stable branch (if necessary)
+
+The `stable` branch points to the latest official release of asdf.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+
+```
+$ git checkout stable
+$ git reset --hard a.b.c
+$ git push upstream stable --force
 ```
 
 # Publish to package indexes
@@ -111,26 +121,26 @@ Before proceeding, you will need to install [twine](https://pypi.org/project/twi
 1. Checkout the tag to be released and ensure that the asdf-standard submodule is updated:
 
 ```
-git checkout a.b.c
-git submodule update
+$ git checkout a.b.c
+$ git submodule update
 ```
 
 2. Clean the directory to remove build artifacts and other such cruft:
 
 ```
-git clean -fxd
+$ git clean -fxd
 ```
 
 3. Create the package:
 
 ```
-python setup.py sdist --format=qztar
+$ python setup.py sdist --format=qztar
 ```
 
 4. Upload the package to PyPI's test server:
 
 ```
-twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+$ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 ```
 
 5. Visit the [ASDF project page](https://test.pypi.org/project/asdf/) on the test server and confirm that the new version uploaded successfully.  There may be errors due to the package description failing to render.
@@ -138,7 +148,7 @@ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 6. Upload the package to the main PyPI server:
 
 ```
-twine upload dist/*
+$ twine upload dist/*
 ```
 
 7. Visit the [ASDF project page](https://pypi.org/project/asdf/) and confirm that the new version uploaded successfully.
