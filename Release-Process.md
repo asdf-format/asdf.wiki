@@ -167,7 +167,7 @@ twine upload dist/*
 
 ## Publish to conda-forge
 
-If your new version doesn't require any dependency changes, then you can skip step 1 -- the `regro-cf-autotick-bot` bot will automaticaly create a PR with updated `version` and `hash_value` variables.
+If your new version doesn't require any dependency changes, then you can skip step 1 -- the `regro-cf-autotick-bot` bot will automatically create a PR with updated `version` and `hash_value` variables.
 
 1. Open a PR against the [asdf-feedstock](https://github.com/conda-forge/asdf-feedstock) repository with the following updates to the [asdf metadata file](https://github.com/conda-forge/asdf-feedstock/blob/master/recipe/meta.yaml):
 
