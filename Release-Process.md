@@ -84,6 +84,15 @@ $ git push upstream HEAD
 
 Travis should notice the updated branch and run the tests.  Wait until the build passes before proceeding.
 
+# Run tests on our consuming packages
+
+Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break the following test suites:
+
+- [astropy](https://github.com/astropy/astropy)
+- [jwst](https://github.com/spacetelescope/jwst) unit tests
+- [jwst](https://github.com/spacetelescope/jwst) regression tests
+- [specutils](https://github.com/astropy/specutils)
+
 # Create the release tag
 
 At this point, you should have the release branch checked out and ready to tag.
