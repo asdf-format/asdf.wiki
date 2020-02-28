@@ -184,7 +184,7 @@ $ python -c "import asdf; asdf.test()"
 $ twine upload dist/*
 ```
 
-7. Visit the [ASDF project page](https://pypi.org/project/asdf/) and confirm that the new version uploaded successfully.
+9. Visit the [ASDF project page](https://pypi.org/project/asdf/) and confirm that the new version uploaded successfully.
 
 ## Publish to GitHub releases
 
