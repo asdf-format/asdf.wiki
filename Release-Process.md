@@ -194,7 +194,7 @@ $ twine upload dist/*
 
 3. Select the existing tag, and title the release the same as the tag (i.e., a.b.c).
 
-4. Copy your new `What's New in ASDF a.b.c` section from the docs to the description field.  Change any formatting from reStructuredText to markdown.
+4. Copy the contents of your new `What's New in ASDF a.b.c` section (excluding the title) from the docs to the description field.  Change any formatting from reStructuredText to markdown.
 
 5. Press the `Publish release` button.
 
