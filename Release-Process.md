@@ -154,7 +154,7 @@ $ git clean -fxd
 3. Create the package:
 
 ```
-$ python setup.py sdist --format=qztar
+$ python setup.py sdist --format=gztar
 ```
 
 4. Upload the package to PyPI's test server:
