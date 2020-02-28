@@ -165,7 +165,20 @@ $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 
 5. Visit the [ASDF project page](https://test.pypi.org/project/asdf/) on the test server and confirm that the new version uploaded successfully.  There may be errors due to the package description failing to render.
 
-6. Upload the package to the main PyPI server:
+6. Create a fresh environment and confirm that the package installs from test.pypi.org:
+
+```
+$ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ asdf==2.5.2
+```
+
+7. Confirm that tests pass on the installed package:
+
+```
+$ pip install astropy pytest pytest-astropy
+$ python -c "import asdf; asdf.test()"
+```
+
+8. Upload the package to the main PyPI server:
 
 ```
 $ twine upload dist/*
