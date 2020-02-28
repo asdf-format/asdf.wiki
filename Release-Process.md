@@ -127,6 +127,7 @@ If we're not already working on a later release in master, then we'll need to ta
 $ git fetch upstream
 $ git checkout upstream/master
 $ git tag -a a.b.d-dev -m "Tagging a.b.d-dev on master"
+$ git push upstream a.b.d-dev
 ```
 
 # Publish to package indexes
