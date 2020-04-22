@@ -92,6 +92,7 @@ Once the release branch is situated, it's a good idea to confirm that our releas
 - [jwst](https://github.com/spacetelescope/jwst) unit tests
 - [jwst](https://github.com/spacetelescope/jwst) regression tests
 - [specutils](https://github.com/astropy/specutils)
+- [gwcs](https://github.com/spacetelescope/gwcs)
 
 # Create the release tag
 
