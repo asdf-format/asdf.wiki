@@ -169,7 +169,7 @@ $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 6. Create a fresh environment and confirm that the package installs from test.pypi.org:
 
 ```
-$ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ asdf[tests]==2.5.2
+$ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ asdf[tests]==a.b.c
 ```
 
 7. Confirm that tests pass on the installed package:
