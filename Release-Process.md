@@ -6,21 +6,18 @@ These steps should be undertaken on the master branch:
 
 2. Update the documentation changelog (docs/changes.rst) to add a `What's New in ASDF a.b.c?` section for this release.  Use the following template:
 
-```
-What's New in ASDF a.b.c?
-=========================
+       What's New in ASDF a.b.c?
+       =========================
 
-The ASDF Standard is at vx.y.z.
+       The ASDF Standard is at vx.y.z.
 
-Changes include:
+       Changes include:
 
-* First change
+       * First change
  
-* ...
+       * ...
 
-```
-
-Filling in the appropriate versions and changes of note from the project changelog.
+   Filling in the appropriate versions and changes of note from the project changelog.
 
 3. Update the asdf-standard pointer, if necessary.  This should have already been done at the time that the last asdf-standard PR was merged, but it's easy to forget.
 
