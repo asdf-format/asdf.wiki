@@ -39,7 +39,7 @@ The current `AsdfExtension` API does not include any kind of extension identifie
 
 We'll introduce a new experimental extension API with properties that supply this missing information (and also provide a list of tag handlers associated with that extension).
 
-### Experimental AsdfResourceProvider API
+### Experimental resource access API
 
 The current `AsdfExtension` API for retrieving schemas has some drawbacks:
 
