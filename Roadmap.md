@@ -17,6 +17,8 @@ The [proposed roadmap](https://github.com/asdf-format/asdf-standard/wiki/Roadmap
 - Support for serializing null values
 - Support for tags whose URI prefix has changed (the current `ExtensionType` API requires that tags supported by the same class differ only in version).
 
+Given that we're planning to implement support for ASDF Standard 1.6.0 with the experimental APIs detailed below, we should keep ASDF Standard 1.5.0 as the default version for this release.
+
 ### Global configuration
 
 Introduce a configuration mechanism that will allow certain `AsdfFile` options (such as `read_on_validate`) to be set globally.
