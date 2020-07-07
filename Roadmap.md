@@ -25,19 +25,19 @@ Introduce a configuration mechanism that will allow certain `AsdfFile` options (
 
 Introduce an `asdf.experimental` module that will contain new features still under development.  Developers are encouraged to use and provide feedback on these features, but code in this module is only guaranteed to remain stable within the same **minor** version.  Once these features have proven themselves they will move out of the experimental module and into a more permanent home that will remain stable within major versions.
 
-### Create experimental tag handling API
+### Experimental tag handling API
 
 The current `ExtensionType` API is complicated and difficult to reason about.  We'll introduce a new simplified API for handling custom tags which will also be sufficiently flexible to handle the new requirements of ASDF Standard 1.6.0.
 
 This API will be implemented in the new `asdf.experimental` module, so that we are free to change it as we gain experience through implementing the new API for the transform tags.
 
-### Create experimental extension API
+### Experimental extension API
 
 The current `AsdfExtension` API does not include any kind of extension identifier, which means we end up describing the extension by Python class name in the ASDF file's metadata, which is not a portable solution.  There is also no convenient way for an extension to express that there are different versions of itself, what the default version should be, and what versions of what tags are permissible under that version.
 
 We'll introduce a new experimental extension API with properties that supply this missing information (and also provide a list of tag handlers associated with that extension).
 
-### Create experimental AsdfResourceProvider API
+### Experimental AsdfResourceProvider API
 
 The current `AsdfExtension` API for retrieving schemas has some drawbacks:
 
