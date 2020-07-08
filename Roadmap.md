@@ -2,7 +2,7 @@
 
 ## Summary
 
-This release will remove the experimental `handle_dynamic_subclasses` feature, add support for ASDF Standard 1.6.0, add a global configuration feature, and add new experimental APIs for extending ASDF.
+This release will remove the experimental `handle_dynamic_subclasses` feature, add support for ASDF Standard 1.6.0, add a global configuration feature, and add new APIs for extending ASDF.
 
 ## Changes
 
@@ -20,8 +20,6 @@ The [proposed roadmap](https://github.com/asdf-format/asdf-standard/wiki/Roadmap
 - Support for tag URI schemes beyond `tag:`.
 - Support for serializing null values
 - Support for tags whose URI prefix has changed (the current `ExtensionType` API requires that tags supported by the same class differ only in version).
-
-Given that we're planning to implement support for ASDF Standard 1.6.0 with the experimental APIs detailed below, we should keep ASDF Standard 1.5.0 as the default version for this release.
 
 ### Global configuration
 
