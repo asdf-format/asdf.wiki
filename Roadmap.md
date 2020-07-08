@@ -2,9 +2,13 @@
 
 ## Summary
 
-This release will add support for ASDF Standard 1.6.0, a global configuration feature, and new experimental APIs for extending ASDF.
+This release will remove the experimental `handle_dynamic_subclasses` feature, add support for ASDF Standard 1.6.0, add a global configuration feature, and add new experimental APIs for extending ASDF.
 
 ## Changes
+
+### Remove support for handle_dynamic_subclasses for all ASDF Standard versions
+
+The experimental `handle_dynamic_subclasses` feature will be removed (and its supporting schema dropped from ASDF Standard 1.6.0).  The library will emit a warning when it detects an `ExtensionType` subclass that specifies this attribute.
 
 ### ASDF Standard 1.6.0
 
