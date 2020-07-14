@@ -1,10 +1,14 @@
-# 1.8.0
+# 2.8.0
 
 ## Summary
 
-This release will add support for ASDF Standard 1.6.0, a global configuration feature, and new experimental APIs for extending ASDF.
+This release will remove the experimental subclass attribute serialization feature, add support for ASDF Standard 1.6.0, add a global configuration feature, and add new APIs for extending ASDF.
 
 ## Changes
+
+### Remove support for automatic subclass attribute serialization for all ASDF Standard versions
+
+The experimental subclass attribute serialization feature will be removed (and its supporting schema dropped from ASDF Standard 1.6.0).
 
 ### ASDF Standard 1.6.0
 
@@ -21,27 +25,21 @@ The [proposed roadmap](https://github.com/asdf-format/asdf-standard/wiki/Roadmap
 
 Introduce a configuration mechanism that will allow certain `AsdfFile` options (such as `read_on_validate`) to be set globally.
 
-### asdf.experimental module.
-
-Introduce an `asdf.experimental` module that will contain new features still under development.  Developers are encouraged to use and provide feedback on these features, but code in this module is only guaranteed to remain stable within the same **minor** version.  Once these features have proven themselves they will move out of the experimental module and into a more permanent home that will remain stable within major versions.
-
-### Create experimental tag handling API
+### New tag handling API
 
 The current `ExtensionType` API is complicated and difficult to reason about.  We'll introduce a new simplified API for handling custom tags which will also be sufficiently flexible to handle the new requirements of ASDF Standard 1.6.0.
 
-This API will be implemented in the new `asdf.experimental` module, so that we are free to change it as we gain experience through implementing the new API for the transform tags.
-
-### Create experimental extension API
+### New extension API
 
 The current `AsdfExtension` API does not include any kind of extension identifier, which means we end up describing the extension by Python class name in the ASDF file's metadata, which is not a portable solution.  There is also no convenient way for an extension to express that there are different versions of itself, what the default version should be, and what versions of what tags are permissible under that version.
 
-We'll introduce a new experimental extension API with properties that supply this missing information (and also provide a list of tag handlers associated with that extension).
+We'll introduce a new extension API with properties that supply this missing information (and also provide a list of tag handlers associated with that extension).
 
-### Create experimental AsdfResourceProvider API
+### Resource access API
 
 The current `AsdfExtension` API for retrieving schemas has some drawbacks:
 
 - It is not possible to list the schemas provided by the extension.  The code that maps schema URIs to file paths will happily map to filenames that don't exist.
 - The schema content must be provided as a URL, which is an obstacle to storing schemas as package resources or writing schemas in the REPL during development.
 
-We will introduce a new experimental API for mapping schema URIs to schema content.
+We will introduce a new API for mapping schema URIs to schema content.
