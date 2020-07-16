@@ -4,7 +4,7 @@ These steps should be undertaken on the master branch:
 
 1. Update the project changelog (CHANGES.rst in the repo root) and change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.
 
-2. Update the documentation changelog (docs/changes.rst) to add a `What's New in ASDF a.b.c?` section for this release.  Use the following template:
+2. Update the documentation changelog (docs/asdf/changes.rst) to add a `What's New in ASDF a.b.c?` section for this release.  Use the following template:
 
        What's New in ASDF a.b.c?
        =========================
