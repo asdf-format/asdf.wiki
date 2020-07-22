@@ -25,7 +25,7 @@ These steps should be undertaken on the master branch:
 
 # Create/update the release branch
 
-If you're making a major or minor version release, then the release branch will not yet exist.  If you're releasing a patch version, then a release branch will already exist.  Select one of the next two sections accordingly.  The following steps assume that the spacetelescope/asdf remote is named `upstream`.
+If you're making a major or minor version release, then the release branch will not yet exist.  If you're releasing a patch version, then a release branch will already exist.  Select one of the next two sections accordingly.  The following steps assume that the asdf-format/asdf remote is named `upstream`.
 
 ## Major or minor version release
 
@@ -185,9 +185,9 @@ $ twine upload dist/*
 
 ## Publish to GitHub releases
 
-1. Visit the ASDF repository's [releases page](https://github.com/spacetelescope/asdf/releases).  You should see the new tag for your release version listed at the top, without a link or description.
+1. Visit the ASDF repository's [releases page](https://github.com/asdf-format/asdf/releases).  You should see the new tag for your release version listed at the top, without a link or description.
 
-2. Click [Draft a new release](https://github.com/spacetelescope/asdf/releases/new).
+2. Click [Draft a new release](https://github.com/asdf-format/asdf/releases/new).
 
 3. Select the existing tag, and title the release the same as the tag (i.e., a.b.c).
 
