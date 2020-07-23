@@ -178,7 +178,7 @@ $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.or
 7. Confirm that tests pass on the installed package:
 
 ```
-$ python -c "import asdf; asdf.test()"
+$ pytest --pyargs asdf
 ```
 
 8. Upload the package to the main PyPI server:
