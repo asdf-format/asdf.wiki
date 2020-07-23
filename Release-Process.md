@@ -175,9 +175,10 @@ $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
 $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ asdf[tests]==a.b.c
 ```
 
-7. Confirm that tests pass on the installed package:
+7. Change to a directory that does not contain the asdf source and confirm that tests pass on the installed package:
 
 ```
+$ cd /
 $ pytest --pyargs asdf
 ```
 
