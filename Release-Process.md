@@ -79,7 +79,13 @@ $ git cherry-pick ...
 $ git push upstream HEAD
 ```
 
-Travis should notice the updated branch and run the tests.  Wait until the build passes before proceeding.
+# Review the release branch's latest Travis build
+
+The creation or update of the release branch should have triggered a build on Travis.  Find the a.b.x branch listed here:
+
+https://travis-ci.com/github/asdf-format/asdf/branches
+
+and click through to the latest build.  Pay particular attention to the TOXENV=warnings and TOXENV=s390x jobs, which are allowed failures but should be made to pass before release.
 
 # Run tests on our consuming packages
 
