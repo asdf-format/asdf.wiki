@@ -178,8 +178,9 @@ $ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.or
 7. Change to a directory that does not contain the asdf source and confirm that tests pass on the installed package:
 
 ```
-$ cd /
+$ pushd /
 $ pytest --pyargs asdf
+$ popd
 ```
 
 8. Upload the package to the main PyPI server:
