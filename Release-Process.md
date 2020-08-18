@@ -164,7 +164,7 @@ $ python setup.py sdist --format=gztar
 4. Upload the package to PyPI's test server:
 
 ```
-$ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+$ twine upload --repository testpypi dist/*
 ```
 
 5. Visit the [ASDF project page](https://test.pypi.org/project/asdf/) on the test server and confirm that the new version uploaded successfully.  There may be errors due to the package description failing to render.
