@@ -14,12 +14,11 @@ The experimental subclass attribute serialization feature will be removed (and i
 
 The [proposed roadmap](https://github.com/asdf-format/asdf-standard/wiki/Roadmap#160) for ASDF Standard 1.6.0 entails the following new requirements:
 
-- Schema defaults must not be added to or removed from the tree when working with an ASDF Standard 1.6.0 file.
-- Rudimentary support for unit, quantity, and time tags, which are becoming required for ASDF implementations.
-- Refuse to write complex YAML keys such as maps or lists
-- Support for tag URI schemes beyond `tag:`.
-- Support for serializing null values
-- Support for tags whose URI prefix has changed (the current `ExtensionType` API requires that tags supported by the same class differ only in version).
+- Schema defaults must not be added to or removed from the tree when working with an ASDF Standard 1.6.0 file.  https://github.com/asdf-format/asdf/pull/860
+- Refuse to write complex YAML keys such as maps or lists.  https://github.com/asdf-format/asdf/pull/866
+- Support for tag URI schemes beyond `tag:`.  https://github.com/asdf-format/asdf/pull/854, https://github.com/asdf-format/asdf/pull/855
+- Support for serializing null values.  https://github.com/asdf-format/asdf/pull/863
+- Support for tags whose URI prefix has changed (the current `ExtensionType` API requires that tags supported by the same class differ only in version).  https://github.com/asdf-format/asdf/pull/853
 
 ### Global configuration
 
@@ -34,11 +33,19 @@ Introduce a configuration mechanism that will allow certain `AsdfFile` options (
 
 The current `ExtensionType` API is complicated and difficult to reason about.  We'll introduce a new simplified API for handling custom tags which will also be sufficiently flexible to handle the new requirements of ASDF Standard 1.6.0.
 
+- https://github.com/asdf-format/asdf/pull/853
+
 ### New extension API
 
 The current `AsdfExtension` API does not include any kind of extension identifier, which means we end up describing the extension by Python class name in the ASDF file's metadata, which is not a portable solution.  There is also no convenient way for an extension to express that there are different versions of itself, what the default version should be, and what versions of what tags are permissible under that version.
 
 We'll introduce a new extension API with properties that supply this missing information (and also provide a list of tag handlers associated with that extension).
+
+- https://github.com/asdf-format/asdf/pull/850
+- https://github.com/asdf-format/asdf/pull/851
+- https://github.com/asdf-format/asdf/pull/853
+- https://github.com/asdf-format/asdf/pull/857
+- https://github.com/asdf-format/asdf/pull/874
 
 ### Resource access API
 
@@ -48,3 +55,8 @@ The current `AsdfExtension` API for retrieving schemas has some drawbacks:
 - The schema content must be provided as a URL, which is an obstacle to storing schemas as package resources or writing schemas in the REPL during development.
 
 We will introduce a new API for mapping schema URIs to schema content.
+
+- https://github.com/asdf-format/asdf/pull/819
+- https://github.com/asdf-format/asdf/pull/828
+- https://github.com/asdf-format/asdf/pull/843
+- https://github.com/asdf-format/asdf/pull/846
