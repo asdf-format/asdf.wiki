@@ -25,6 +25,8 @@ The [proposed roadmap](https://github.com/asdf-format/asdf-standard/wiki/Roadmap
 
 Introduce a configuration mechanism that will allow certain `AsdfFile` options (such as `read_on_validate`) to be set globally.
 
+#819, #839, #844, #847
+
 ### New tag handling API
 
 The current `ExtensionType` API is complicated and difficult to reason about.  We'll introduce a new simplified API for handling custom tags which will also be sufficiently flexible to handle the new requirements of ASDF Standard 1.6.0.
