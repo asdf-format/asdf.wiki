@@ -25,7 +25,10 @@ The [proposed roadmap](https://github.com/asdf-format/asdf-standard/wiki/Roadmap
 
 Introduce a configuration mechanism that will allow certain `AsdfFile` options (such as `read_on_validate`) to be set globally.
 
-#819, #839, #844, #847
+https://github.com/asdf-format/asdf/pull/819
+https://github.com/asdf-format/asdf/pull/839
+https://github.com/asdf-format/asdf/pull/844
+https://github.com/asdf-format/asdf/pull/847
 
 ### New tag handling API
 
