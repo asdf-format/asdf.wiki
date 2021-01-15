@@ -54,8 +54,6 @@ $ git checkout -b a.b.x
 $ git push -u upstream HEAD
 ```
 
-5. Travis should notice the new branch and run the tests.  Wait until the build passes before proceeding.
-
 ## Patch release
 
 In the case of a patch release, the release branch will already exist.
@@ -79,24 +77,6 @@ $ git cherry-pick ...
 $ git push upstream HEAD
 ```
 
-# Review the release branch's latest Travis build
-
-The creation or update of the release branch should have triggered a build on Travis.  Find the a.b.x branch listed here:
-
-https://travis-ci.com/github/asdf-format/asdf/branches
-
-and click through to the latest build.  Pay particular attention to the TOXENV=warnings and TOXENV=s390x jobs, which are allowed failures but should be made to pass before release.
-
-# Run tests on our consuming packages
-
-Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break the following test suites:
-
-- [astropy](https://github.com/astropy/astropy)
-- [jwst](https://github.com/spacetelescope/jwst) unit tests
-- [jwst](https://github.com/spacetelescope/jwst) regression tests
-- [specutils](https://github.com/astropy/specutils)
-- [gwcs](https://github.com/spacetelescope/gwcs)
-
 # Create the release tag
 
 At this point, you should have the release branch checked out and ready to tag.
@@ -112,6 +92,21 @@ $ git tag -a a.b.c -m "Tagging a.b.c release on a.b.x release branch"
 ```
 $ git push upstream a.b.c
 ```
+
+# Review CI results on the new tag
+
+The creation of the tag should have triggered both the CI and s390x workflows.  Find the results here:
+
+https://github.com/asdf-format/asdf/actions
+
+Tests should pass before proceeding.
+
+# Run tests on our consuming packages
+
+Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break other packages' test suites.  Run the following:
+
+- [Downstream Packages workflow](https://github.com/asdf-format/asdf/actions?query=workflow%3A%22Downstream+Packages%22) (includes [astropy](https://github.com/astropy/astropy), [jwst](https://github.com/spacetelescope/jwst), [specutils](https://github.com/astropy/specutils), and [gwcs](https://github.com/spacetelescope/gwcs) unit tests)
+- [jwst](https://github.com/spacetelescope/jwst) regression tests
 
 # Maintain the stable branch (if necessary)
 
