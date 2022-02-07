@@ -198,31 +198,13 @@ $ twine upload dist/*
 
 5. Press the `Publish release` button.
 
-## Publish to astroconda
-
-1. Open a PR against the [astroconda-contrib](https://github.com/astroconda/astroconda-contrib) repository with the following updates to the [asdf metadata file](https://github.com/astroconda/astroconda-contrib/blob/master/asdf/meta.yaml):
-
-- Update the `version` variable near the top of the file to match your new tag/version.
-
-- Compare the build and run requirements to asdf's setup.py, updating dependency versions and adding or removing dependencies as needed.
-
-2. Following merge and the nightly build process, confirm that your new version of ASDF is available from the [astroconda channel](https://ssb.stsci.edu/astroconda/).
-
 ## Publish to conda-forge
 
 If your new version doesn't require any dependency changes, then you can skip step 1 -- the `regro-cf-autotick-bot` bot will automatically create a PR with updated `version` and `hash_value` variables.
 
-1. Open a PR against the [asdf-feedstock](https://github.com/conda-forge/asdf-feedstock) repository with the following updates to the [asdf metadata file](https://github.com/conda-forge/asdf-feedstock/blob/master/recipe/meta.yaml):
+1. Wait or the `regro-cf-autotick-bot` user to open a PR against the [asdf-feedstock](https://github.com/conda-forge/asdf-feedstock) repository.  This is triggered by the appearance of the new package version on pypi and can take some time (i.e., check back tomorrow).
 
-- Update the `version` variable near the top of the file to match your new tag/version.
-
-- Update the `hash_value` variable to match the SHA-256 hash of your new version's PyPI distribution archive (available from the PyPI [Download files](https://pypi.org/project/asdf/#files) page).
-
-- Compare the build and run requirements to asdf's setup.py, updating dependency versions and adding or removing dependencies as needed.
-
-- Review the `about` section for changes.
-
-2. Following merge and the nightly build process, confirm that your new version of ASDF is available from the [conda-forge channel](https://anaconda.org/conda-forge/asdf).
+2. Make any necessary updates to the bot's branch and merge it.
 
 # Confirm successful readthedocs build
 
