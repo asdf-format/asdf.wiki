@@ -200,8 +200,6 @@ $ twine upload dist/*
 
 ## Publish to conda-forge
 
-If your new version doesn't require any dependency changes, then you can skip step 1 -- the `regro-cf-autotick-bot` bot will automatically create a PR with updated `version` and `hash_value` variables.
-
 1. Wait or the `regro-cf-autotick-bot` user to open a PR against the [asdf-feedstock](https://github.com/conda-forge/asdf-feedstock) repository.  This is triggered by the appearance of the new package version on pypi and can take some time (i.e., check back tomorrow).
 
 2. Make any necessary updates to the bot's branch and merge it.
