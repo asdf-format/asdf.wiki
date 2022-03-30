@@ -131,60 +131,7 @@ $ git push upstream a.b.d-dev
 
 # Publish to package indexes
 
-We publish the `asdf` package on PyPI, GitHub, astroconda, and conda-forge.
-
-## Publish to PyPI
-
-Before proceeding, you will need to install [twine](https://pypi.org/project/twine/).
-
-1. Checkout the tag to be released and ensure that the asdf-standard submodule is updated:
-
-```
-$ git checkout a.b.c
-$ git submodule update
-```
-
-2. Clean the directory to remove build artifacts and other such cruft:
-
-```
-$ git clean -fxd
-```
-
-3. Create the package:
-
-```
-$ python setup.py sdist --format=gztar
-```
-
-4. Upload the package to PyPI's test server:
-
-```
-$ twine upload --repository testpypi dist/*
-```
-
-5. Visit the [ASDF project page](https://test.pypi.org/project/asdf/) on the test server and confirm that the new version uploaded successfully.  There may be errors due to the package description failing to render.
-
-6. Create a fresh environment and confirm that the package installs from test.pypi.org:
-
-```
-$ pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ asdf[tests]==a.b.c
-```
-
-7. Change to a directory that does not contain the asdf source and confirm that tests pass on the installed package:
-
-```
-$ pushd /
-$ pytest --pyargs asdf
-$ popd
-```
-
-8. Upload the package to the main PyPI server:
-
-```
-$ twine upload dist/*
-```
-
-9. Visit the [ASDF project page](https://pypi.org/project/asdf/) and confirm that the new version uploaded successfully.
+We publish the `asdf` package on GitHub, PyPI and conda-forge.
 
 ## Publish to GitHub releases
 
@@ -197,6 +144,12 @@ $ twine upload dist/*
 4. Copy the contents of your new `What's New in ASDF a.b.c` section (excluding the title) from the docs to the description field.  Change any formatting from reStructuredText to markdown.
 
 5. Press the `Publish release` button.
+
+## Publish to PyPI
+
+This is performed automatically by the Publish to PyPI action, which will be triggered by any new GitHub release. Simply, watch for a successful result here:
+
+https://github.com/asdf-format/asdf/actions
 
 ## Publish to conda-forge
 
