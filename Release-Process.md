@@ -19,9 +19,7 @@ These steps should be undertaken on the master branch:
 
    Filling in the appropriate versions and changes of note from the project changelog.
 
-3. Update the asdf-standard pointer, if necessary.  This should have already been done at the time that the last asdf-standard PR was merged, but it's easy to forget.
-
-4. Open a PR and merge the above changes to master.
+3. Open a PR and merge the above changes to master.
 
 # Create/update the release branch
 
