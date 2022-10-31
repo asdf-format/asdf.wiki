@@ -7,3 +7,5 @@
 * [[Release Process]]
 * [[Documentation Improvements]]
 * [[Roadmap]]
+* [[3.0 Roadmap]]
+* [[Future Changes]]
