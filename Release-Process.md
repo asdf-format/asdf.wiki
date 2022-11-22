@@ -91,16 +91,6 @@ Once the release branch is situated, it's a good idea to confirm that our releas
 - [Downstream Packages workflow](https://github.com/asdf-format/asdf/actions?query=workflow%3A%22Downstream+Packages%22) (includes [astropy](https://github.com/astropy/astropy), [jwst](https://github.com/spacetelescope/jwst), [specutils](https://github.com/astropy/specutils), and [gwcs](https://github.com/spacetelescope/gwcs) unit tests)
 - [jwst](https://github.com/spacetelescope/jwst) regression tests
 
-# Maintain the stable branch (if necessary)
-
-The `stable` branch points to the latest official release of asdf.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
-
-```
-$ git checkout stable
-$ git reset --hard a.b.c
-$ git push upstream stable --force
-```
-
 # Tag master for further development (if necessary, like for a patch release)
 
 If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version.
@@ -147,3 +137,13 @@ New tags on the repository should provoke a readthedocs build that automatically
 # Notify the mailing lists
 
 Send a triumphant email to asdf-developers@googlegroups.com and asdf-users@googlegroups.com to announce the new release.
+
+# Maintain the stable branch (after no issues have been found for some time)
+
+The `stable` branch points to the latest official release of asdf.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
+
+```
+$ git checkout stable
+$ git reset --hard a.b.c
+$ git push upstream stable --force
+```
