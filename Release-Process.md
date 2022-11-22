@@ -4,22 +4,7 @@ These steps should be undertaken on the master branch:
 
 1. Update the project changelog (CHANGES.rst in the repo root) and change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.
 
-2. Update the documentation changelog (docs/asdf/changes.rst) to add a `What's New in ASDF a.b.c?` section for this release.  Use the following template:
-
-       What's New in ASDF a.b.c?
-       =========================
-
-       The ASDF Standard is at vx.y.z.
-
-       Changes include:
-
-       * First change
- 
-       * ...
-
-   Filling in the appropriate versions and changes of note from the project changelog.
-
-3. Open a PR and merge the above changes to master.
+2. Open a PR and merge the above changes to master.
 
 # Create/update the release branch
 
@@ -139,7 +124,7 @@ We publish the `asdf` package on GitHub, PyPI and conda-forge.
 
 3. Select the existing tag, and title the release the same as the tag (i.e., a.b.c).
 
-4. Copy the contents of your new `What's New in ASDF a.b.c` section (excluding the title) from the docs to the description field.  Change any formatting from reStructuredText to markdown.
+4. Copy the contents of your newest CHANGES.rst entries to the description field.  Change any formatting from reStructuredText to markdown.
 
 5. Press the `Publish release` button.
 
