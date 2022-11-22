@@ -116,7 +116,7 @@ $ git reset --hard a.b.c
 $ git push upstream stable --force
 ```
 
-# Tag master for further development (if necessary)
+# Tag master for further development (if necessary, like for a patch release)
 
 If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version.
 
