@@ -1,3 +1,5 @@
+The steps below differ slightly for a major/minor release and patch release. The following steps assume that the asdf-format/asdf remote is named `upstream`.
+
 # Prepare master for release
 
 These steps should be undertaken on the master branch:
@@ -8,7 +10,7 @@ These steps should be undertaken on the master branch:
 
 # Create/update the release branch
 
-If you're making a major or minor version release, then the release branch will not yet exist.  If you're releasing a patch version, then a release branch will already exist.  Select one of the next two sections accordingly.  The following steps assume that the asdf-format/asdf remote is named `upstream`.
+If you're making a major or minor version release, then the release branch will not yet exist.  If you're releasing a patch version, then a release branch will already exist.  Select one of the next two sections accordingly.  
 
 ## Major or minor version release
 
@@ -25,7 +27,7 @@ $ git checkout upstream/master
 $ git log
 ```
 
-3.  Create a new release branch.  The name of the release branch should share the major and minor version of your release version, but the patch version should be `x`.  For example, when releasing `1.8.0`, name the branch `1.8.x`.
+3.  Create a new release branch.  The name of the release branch should share the major and minor version of your release version, but the patch version should be `x`.  For example, when releasing `1.8.0`, name the branch `1.8.x` (note the trailing .x).
 
 ```
 $ git checkout -b a.b.x
@@ -48,13 +50,13 @@ $ git checkout a.b.x
 $ git pull
 ```
 
-2. Cherry-pick relevant commits from master that should be included in the patch release (including the new changelog commit):
+2. Cherry-pick relevant commits from master that should be included in the patch release (including the new changelog commit). When cherry-picking select the merge commits (this will require you to select the parent commit `-m` to preserve the history):
 
 ```
 $ git cherry-pick ...
 ```
 
-3. Push updates to the upstream remote:
+3. Push updates to the upstream remote (push directly to asdf-format here named upstream):
 
 ```
 $ git push upstream HEAD
@@ -90,10 +92,11 @@ Once the release branch is situated, it's a good idea to confirm that our releas
 
 - [Downstream Packages workflow](https://github.com/asdf-format/asdf/actions?query=workflow%3A%22Downstream+Packages%22) (includes [astropy](https://github.com/astropy/astropy), [jwst](https://github.com/spacetelescope/jwst), [specutils](https://github.com/astropy/specutils), and [gwcs](https://github.com/spacetelescope/gwcs) unit tests)
 - [jwst](https://github.com/spacetelescope/jwst) regression tests
+- astropy unit tests using `--run-slow` and `--open-files` arguments to pytest
 
-# Tag master for further development (if necessary, like for a patch release)
+# For a patch release, tag master for further development
 
-If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version.
+If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version. For example if version 1.1.1 was released, add a 1.1.2-dev tag.
 
 ```
 $ git fetch upstream
