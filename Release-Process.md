@@ -96,13 +96,13 @@ Once the release branch is situated, it's a good idea to confirm that our releas
 
 # For a patch release, tag master for further development
 
-If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version. For example if version 1.1.1 was released, add a 1.1.2-dev tag.
+If we're not already working on a later release in master, then we'll need to tag the HEAD of master with a development tag.  This allows the setuptools-scm plugin to identify code installed from master as the latest version. For example if version 1.1.1 was released, add a 1.1.2.dev tag.
 
 ```
 $ git fetch upstream
 $ git checkout upstream/master
-$ git tag -a a.b.d-dev -m "Tagging a.b.d-dev on master"
-$ git push upstream a.b.d-dev
+$ git tag -a a.b.d.dev -m "Tagging a.b.d.dev on master"
+$ git push upstream a.b.d.dev
 ```
 
 # Publish to package indexes
