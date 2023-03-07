@@ -1,3 +1,6 @@
+### WARNING
+**This document is quite out of date and no longer reflects the release process since introduction of a LTS branch and meeseeks automation. This document needs updating to reflect the new process.**
+
 The steps below differ slightly for a major/minor release and patch release. The following steps assume that the asdf-format/asdf remote is named `upstream`.
 
 # Prepare master for release
