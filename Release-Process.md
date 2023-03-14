@@ -198,7 +198,7 @@ for your new release branch. It is very important that the description and name 
 
 ### Update Existing Labels
 
-If a new major or minor release occurred of the rolling-release, then per [ASDF Release Cycle and Major Dependency Support Policy](https://asdf.readthedocs.io/en/latest/asdf/release_and_support.html#release-cycle-and-major-dependency-support-policy) we no longer need to maintain the older versions of the rolling-release. Thus we can "decommission" the `backport-` label(s) for those branches, to do this `edit` the label's name so that it begins with `:zzz:` (so that its name starts with :zzz:). This will prevent any of the CI or bots from triggering on this label.
+If a new major or minor release occurred of the rolling-release, then per [ASDF Release Cycle and Major Dependency Support Policy](https://asdf.readthedocs.io/en/latest/asdf/release_and_support.html#release-cycle-and-major-dependency-support-policy) we no longer need to maintain the older versions of the rolling-release. Thus we can "decommission" the `backport-` label(s) for those branches, to do this `edit` the label's name so that it begins with `:zzz:` (so that its name starts with `:zzz:`). This will prevent any of the CI or bots from triggering on this label.
 
 ## Milestones
 
