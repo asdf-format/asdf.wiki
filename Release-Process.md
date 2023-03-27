@@ -11,7 +11,7 @@ In the case where multiple releases (LTS and rolling) are required, it is best p
 # Determine the type of Release
 
 In order for our backport system and related CI to function properly. We follow a strict release policy of which branches include which releases.
-* All major/minor releases must occur on their own release branches branched directly off the `master` branch. These be named `a.b.x`, where `a` is the major version and `b` is the minor the minor version.
+* All major/minor releases must occur on their own release branches branched directly off the `main` branch. These be named `a.b.x`, where `a` is the major version and `b` is the minor the minor version.
 * All bugfix releases will occur directly on their release branch. That is the `a.b.c` will be made on the existing `a.b.x` branch.
 
 In some cases the release branch may have already been created, even when no official release has been made on that version. This usually occurs when development is occurring on two distinct versions (usually ahead of a major release). As such we will divide the release process into two categories:
@@ -53,9 +53,9 @@ To do this, for each PR:
 
 Once all the `Still Needs Manual Backport` PRs have been addressed, double check the milestone to make sure they have all been merged correctly.
 
-# Prepare `master` for release
+# Prepare `main` for release
 
-The steps should be undertaken on the `master` branch:
+The steps should be undertaken on the `main` branch:
 
 1. Update the project changelog (`CHANGES.rst` in the repo root) and change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.
 
@@ -71,11 +71,11 @@ The steps should be undertaken on the `master` branch:
 
 If a release branch already exists for the version of ASDF being released (i.e. you are releasing `a.b.c` and `a.b.x` already exits), then skip this section and move to the next section. Otherwise, you will need to create a release branch.
 
-1. Fetch and checkout the `upstream` `master`:
+1. Fetch and checkout the `upstream` `main`:
 
 ```
 $ git fetch upstream
-$ git checkout upstream/master
+$ git checkout upstream/main
 ```
 
 2. Inspect the log to ensure that no commits have snuck in since your changelog updates:
@@ -128,14 +128,14 @@ Once the release branch is situated, it's a good idea to confirm that our releas
 - [jwst](https://github.com/spacetelescope/jwst)
 - [romancal](https://github.com/spacetelescope/romancal)
 
-# Tag `master`
+# Tag `main`
 
-If we're not already working on a later release in `master`, then we'll need to tag the `HEAD` of `master` with a development tag.  This allows the `setuptools-scm` to identify code installed from `master` as the latest version. For example if version `1.1.1` was released, add a `1.1.2.dev` tag.
+If we're not already working on a later release in `main`, then we'll need to tag the `HEAD` of `main` with a development tag.  This allows the `setuptools-scm` to identify code installed from `main` as the latest version. For example if version `1.1.1` was released, add a `1.1.2.dev` tag.
 
 ```
 $ git fetch upstream
-$ git checkout upstream/master
-$ git tag -a a.b.d.dev -m "Tagging a.b.d.dev on master"
+$ git checkout upstream/main
+$ git tag -a a.b.d.dev -m "Tagging a.b.d.dev on main"
 $ git push upstream a.b.d.dev
 ```
 
@@ -219,7 +219,7 @@ The main thing is to close the milestone which was used for the last release (yo
 
 ## Update the CI
 
-Finally, the [`Label Checker`](https://github.com/asdf-format/asdf/blob/master/.github/workflows/label.yml) CI job needs to be updated to reflect the `backport-` label and milestone changes.
+Finally, the [`Label Checker`](https://github.com/asdf-format/asdf/blob/main/.github/workflows/label.yml) CI job needs to be updated to reflect the `backport-` label and milestone changes.
 
 This should be so that:
 
