@@ -3,7 +3,7 @@ The following steps assume that the asdf-format/asdf remote is named `upstream`.
 # Determine the type of Release
 
 In order for our backport system and related CI to function properly. We follow a strict release policy of which branches include which releases.
-* All major/minor releases must occur on their own release branches branched directly off the `main` branch. These be named `a.b.x`, where `a` is the major version and `b` is the minor the minor version.
+* All major/minor releases must occur on their own release branches. These be named `a.b.x`, where `a` is the major version and `b` is the minor the minor version.
 * All bugfix releases will occur directly on their release branch. That is the `a.b.c` will be made on the existing `a.b.x` branch.
 
 In some cases the release branch may have already been created, even when no official release has been made on that version. This usually occurs when development is occurring on two distinct versions (usually ahead of a major release). As such we will divide the release process into two categories:
