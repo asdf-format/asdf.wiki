@@ -1,3 +1,54 @@
+This document describes *proposed* changes. Please see the [changelog](https://github.com/asdf-format/asdf/blob/main/CHANGES.rst) for previously release and current development version changes. If you see changes you could like to discuss please open an issue and when resolved update this document.
+
+# Changes not tied to a particular version
+
+- Organize unit tests in a structure that matches the code (either before or after the API clean-up in 3.x.x)
+- Start an 'asdf-compressors' or similar package to add new block compression algorithms (ztd, lz4)
+- After 3.x.x is released (which includes the necessary changes), finalize and release 'asdf-zarr' 0.1
+- Move pytest plugin to a different repository
+- Finish splitting asdf-standard into asdf-fits, asdf-units, asdf-table, etc
+
+# 4.0.0
+
+By default, do not memmap arrays.
+
+Remove featured deprecated in 3.x.x.
+
+# 3.x.x
+
+## Clean-up and new deprecations
+### Clean up the public API
+
+There are a number of improvements that could be made to the public API including:
+- prefix non-public modules, etc with an underscore to make it more explicit that they are private
+- layout plan for top-level imports and deprecate anything we don't want to include at the top-level (e.g. Stream, IntegerType)
+- evaluate what parts of the public API are critical to asdf functionality and what should be provided by a different library (e.g. asdf.util.get_class_name)
+- add custom exceptions to replace generic exceptions and to replace exceptions that are 'passed through' from dependencies (e.g. pyyaml.RepresenterError)
+- should generic_io be private? Can it be removed/replaced?
+- are there redundant options/configuration settings (see: https://github.com/asdf-format/asdf/pull/1477 https://github.com/asdf-format/asdf/pull/1476)
+
+### Consider deprecating unused features or things that can now be implemented as extensions
+
+For example:
+- can external blocks now be implemented as an extension?
+- can external array reference be implemented as an extension?
+- lz4 compression, this can be moved to an extension
+
+### Expansion and cleanup of AsdfConfig
+
+As AsdfConfig provides a centralized and flexible way to define various asdf options we should investigate moving more options into AsdfConfig. This will likely result in a 'too large' number of options so we should consider ways to organize, nest, or in some other ways make these options easy to understand and use.
+
+## New features
+
+Consider some new features! These include:
+- super-dictionary access to the ASDF tree with per-node lazy-loading
+- partial block reading (for local and cloud-based non-chunked files)
+- migrate to a new jsonschema library (perhaps jsonschema-rs)
+
+# 3.0.0
+
+See [3.0.0 Roadmap](3.0-Roadmap)
+
 # 2.8.0
 
 ## Summary
