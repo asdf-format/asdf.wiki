@@ -3,7 +3,7 @@ This document describes *proposed* changes. Please see the [changelog](https://g
 # Changes not tied to a particular version
 
 - Organize unit tests in a structure that matches the code (either before or after the API clean-up in 3.x.x)
-- Start an 'asdf-compressors' or similar package to add new block compression algorithms (ztd, lz4)
+- Start an 'asdf-compressors' or similar package to add new block compression algorithms (zstd, lz4)
 - After 3.x.x is released (which includes the necessary changes), finalize and release 'asdf-zarr' 0.1
 - Move pytest plugin to a different repository
 - Finish splitting asdf-standard into asdf-fits, asdf-units, asdf-table, etc
