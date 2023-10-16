@@ -83,17 +83,6 @@ Once the release branch is situated, it's a good idea to confirm that our releas
 - [jwst](https://github.com/spacetelescope/jwst)
 - [romancal](https://github.com/spacetelescope/romancal)
 
-# Tag `main`
-
-If we're not already working on a later release in `main`, then we'll need to tag the `HEAD` of `main` with a development tag.  This allows the `setuptools-scm` to identify code installed from `main` as the latest version. For example if version `1.1.1` was released, add a `1.1.2.dev` tag.
-
-```
-$ git fetch upstream
-$ git checkout upstream/main
-$ git tag -a a.b.d.dev -m "Tagging a.b.d.dev on main"
-$ git push upstream a.b.d.dev
-```
-
 # Publish Release
 
 We publish the `asdf` package on GitHub, PyPI and conda-forge.
@@ -136,4 +125,17 @@ The `stable` branch points to the latest official release of asdf.  If the curre
 $ git checkout stable
 $ git reset --hard a.b.c
 $ git push upstream stable --force
+```
+
+# Tag `main`
+
+This step must be done **AFTER** the release is published (after the publish action runs) to avoid the likely situation for a new release where the head of main has the same commit as the new release branch. Tagging main prior to the release publish action running will create a development tag with the same commit hash as the new release tag and the action will incorrectly publish as a development release.
+
+If we're not already working on a later release in `main`, then we'll need to tag the `HEAD` of `main` with a development tag.  This allows the `setuptools-scm` to identify code installed from `main` as the latest version. For example if version `1.1.1` was released, add a `1.1.2.dev` tag.
+
+```
+$ git fetch upstream
+$ git checkout upstream/main
+$ git tag -a a.b.d.dev -m "Tagging a.b.d.dev on main"
+$ git push upstream a.b.d.dev
 ```
