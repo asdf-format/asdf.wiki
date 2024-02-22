@@ -117,7 +117,7 @@ New tags on the repository should provoke a readthedocs build that automatically
 
 Send a triumphant email to asdf-developers@googlegroups.com and asdf-users@googlegroups.com to announce the new release.
 
-# Maintain the stable branch (after no issues have been found for some time)
+# Update the stable branch
 
 The `stable` branch points to the latest official release of asdf.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
@@ -126,6 +126,8 @@ $ git checkout stable
 $ git reset --hard a.b.c
 $ git push upstream stable --force
 ```
+
+This is important to keep the [https://asdf.readthedocs.io/en/stable/](https://asdf.readthedocs.io/en/stable/) docs up-to-date.
 
 # Tag `main`
 
