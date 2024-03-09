@@ -14,6 +14,10 @@ In some cases the release branch may have already been created, even when no off
 
 Before starting the main release process, we need to make sure that all PRs (and backports) destined for the given release have been merged.
 
+# Confirm docs on `main`
+
+Readthedocs builds slightly differently for branch and PR builds. Confirm that the latest docs build on `main` (or the release branch) passed.
+
 # Prepare `main` for release
 
 The steps should be undertaken on the `main` branch:
