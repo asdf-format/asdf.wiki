@@ -1,24 +1,24 @@
-This document describes *proposed* changes. Please see the [changelog](https://github.com/asdf-format/asdf/blob/main/CHANGES.rst) for previously release and current development version changes. If you see changes you could like to discuss please open an issue and when resolved update this document.
+This document describes *proposed* changes. Please see the [changelog](https://github.com/asdf-format/asdf/blob/main/CHANGES.rst) for previously release and current development version changes. If you see changes you could like to discuss please open a discussion (or issue) and when resolved update this document.
 
 # Changes not tied to a particular version
 
 - Organize unit tests in a structure that matches the code (either before or after the API clean-up in 3.x.x)
-- Start an 'asdf-compressors' or similar package to add new block compression algorithms (zstd, lz4)
+- Release [asdf-compression](https://github.com/asdf-format/asdf-compression) adding new block compression algorithms (zstd, lz4)
 - Move pytest plugin to a different repository (or remove it entirely)
-- Finish splitting asdf-standard into asdf-fits, asdf-units, asdf-table, etc
 
-Possible file format changes (in a future major release)
+Possible file format changes (in a future major release), this would require updating the standard
 ----
 - Store block index as binary object (to speed up parsing of files with a large number of blocks)
 - Use block offsets relative to start of blocks (instead of start of file)
 - Store asdf metadata (history, extensions, etc) in a separate yaml document to free up namespace for user tree keys
-- Change all http uris to asdf to avoid user confusion
 
 # 4.0.0
 
 By default, do not memmap arrays.
 
 Remove featured deprecated in 3.x.x.
+
+Switch to ASDF standard 1.6.0 as default.
 
 # 3.x.x
 
