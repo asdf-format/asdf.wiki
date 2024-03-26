@@ -47,7 +47,27 @@ Consider some new features! These include:
 
 # 3.0.0
 
-See [3.0.0 Roadmap](3.0-Roadmap)
+Changes to the public API
+-------------------------
+
+As this is a major version change, asdf 3.0 removes several deprecated features:
+- legacy extension API based on AsdfType
+- AsdfInFits
+- other deprecated features
+
+In addition to the above removals, asdf 3.0 adds a few new features to the public API:
+- Converter block access
+- Converter deferral
+- Array storage option control to AsdfConfig
+
+Internal changes
+----------------
+
+Internally, asdf 3.0 will include a major rewrite of ASDF block management code that is necessary to move NDArrayType to a Converter. This rewrite fixes many bugs in ASDF block reading and writing.
+
+Additionally, asdf 2.15.1 included internally (vendorized) jsonschema 4.17.3 to deal with jsonschema 4.18 dropping support for features required by asdf. To ease the transition for downstream packages, asdf 2.15.1 kept jsonschema as a dependency and attempts to use some exceptions from jsonschema (to allow downstream code that catches these errors to function). Asdf 3.0 will drop jsonschema as a dependency.
+
+We also want to strongly consider mentioning in the 3.0 docs that we will be (or are at least considering) disabling memmapping as the default option when files are opened in version 4.0.
 
 # 2.8.0
 
