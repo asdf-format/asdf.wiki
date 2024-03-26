@@ -8,6 +8,13 @@ This document describes *proposed* changes. Please see the [changelog](https://g
 - Move pytest plugin to a different repository
 - Finish splitting asdf-standard into asdf-fits, asdf-units, asdf-table, etc
 
+Possible file format changes (in a future major release)
+----
+- Store block index as binary object (to speed up parsing of files with a large number of blocks)
+- Use block offsets relative to start of blocks (instead of start of file)
+- Store asdf metadata (history, extensions, etc) in a separate yaml document to free up namespace for user tree keys
+- Change all http uris to asdf to avoid user confusion
+
 # 4.0.0
 
 By default, do not memmap arrays.
