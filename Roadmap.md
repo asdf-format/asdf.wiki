@@ -20,7 +20,19 @@ Remove featured deprecated in 3.x.x.
 
 Switch to ASDF standard 1.6.0 as default.
 
+Remove the pytest-asdf plugin
+
 # 3.x.x
+
+# pytest-asdf
+
+This plugin does not provide much utility (it reads examples from the schema) and is intimately tied to pytest (which requires that pytest be installed and used to use these tests). It should be possible to replace the functionality with one or more functions in `asdf.testing.helpers` to allow the plugin to be deprecated. See related issues/PRs:
+- https://github.com/asdf-format/asdf/issues/924
+- https://github.com/asdf-format/asdf/issues/791
+- https://github.com/asdf-format/asdf/issues/790
+- https://github.com/asdf-format/asdf/issues/749
+- https://github.com/asdf-format/asdf/issues/689
+- https://github.com/asdf-format/asdf/pull/1756
 
 ## Clean-up and new deprecations
 ### Clean up the public API
