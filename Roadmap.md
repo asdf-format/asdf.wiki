@@ -22,6 +22,8 @@ Switch to ASDF standard 1.6.0 as default.
 
 Remove the pytest-asdf plugin
 
+Disable saving "base array" by default (hopefully with a deprecation in 3.x.x).
+
 # 3.x.x
 
 # pytest-asdf
