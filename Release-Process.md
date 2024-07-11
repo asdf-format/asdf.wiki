@@ -121,7 +121,10 @@ New tags on the repository should provoke a readthedocs build that automatically
 
 Send a triumphant email to asdf-developers@googlegroups.com and asdf-users@googlegroups.com to announce the new release.
 
-# Update the stable branch
+# Update the stable branch (RTD should handle this automatically)
+
+> [!CAUTION]
+> I am leaving this section in for now until the next release. If the stable docs update is automatic the "old_stable" branch can be deleted and this section removed.
 
 The `stable` branch points to the latest official release of asdf.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
 
