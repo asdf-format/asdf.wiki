@@ -122,21 +122,6 @@ New tags on the repository should provoke a readthedocs build that automatically
 
 Send a triumphant email to asdf-developers@googlegroups.com and asdf-users@googlegroups.com to announce the new release.
 
-# Update the stable branch (RTD should handle this automatically)
-
-> [!CAUTION]
-> I am leaving this section in for now until the next release. If the stable docs update is automatic the "old_stable" branch can be deleted and this section removed.
-
-The `stable` branch points to the latest official release of asdf.  If the current release has become the latest, then the next step is to rewrite the stable branch to point our new tag.
-
-```
-$ git checkout stable
-$ git reset --hard a.b.c
-$ git push upstream stable --force
-```
-
-This is important to keep the [https://asdf.readthedocs.io/en/stable/](https://asdf.readthedocs.io/en/stable/) docs up-to-date.
-
 # Tag `main`
 
 This step must be done **AFTER** the release is published (after the publish action runs) to avoid the likely situation for a new release where the head of main has the same commit as the new release branch. Tagging main prior to the release publish action running will create a development tag with the same commit hash as the new release tag and the action will incorrectly publish as a development release.
