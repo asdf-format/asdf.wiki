@@ -79,7 +79,7 @@ $ git push upstream a.b.c
 
 # Review CI results on the new tag
 
-The creation of the tag should have triggered the CI, Downstream, and s390x workflows. Find the results [here](https://github.com/asdf-format/asdf/actions), and ensure all the relevant CI is passing before proceeding. In particular, pay close attention to any unexplained warnings or failures in the Downstream workflow, as this will indicate if the release will break something in one of our main downstream packages.
+The creation of the tag should have triggered the CI and Downstream workflows. Find the results [here](https://github.com/asdf-format/asdf/actions), and ensure all the relevant CI is passing before proceeding. In particular, pay close attention to any unexplained warnings or failures in the Downstream workflow, as this will indicate if the release will break something in one of our main downstream packages.
 
 ## Run Regression Tests
 
