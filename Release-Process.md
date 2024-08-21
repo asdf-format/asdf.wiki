@@ -23,7 +23,10 @@ https://readthedocs.org/projects/asdf/builds/
 
 The steps should be undertaken on the `main` branch:
 
-1. Update the project changelog (`CHANGES.rst` in the repo root) and change "unreleased" next to your intended release to the current date in YYYY-MM-DD format.
+1. Update the project changelog using `towncrier`:
+    ```shell
+    towncrier build
+    ```
 
 2. Open a PR and containing those changes. Once the CI has passed and all branch protections have been resolved, merge the PR.
 
