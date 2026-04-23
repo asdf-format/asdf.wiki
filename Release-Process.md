@@ -114,11 +114,7 @@ This is performed automatically by the Publish to PyPI action, which will be tri
 
 New tags on the repository should provoke a readthedocs build that automatically activates and builds the new version, and sets those new docs as the default.  Confirm that the [asdf readthedocs home](https://asdf.readthedocs.io) shows your new `What's New in ASDF a.b.c?` section.
 
-# Notify the mailing lists
-
-Send a triumphant email to asdf-developers@googlegroups.com and asdf-users@googlegroups.com to announce the new release.
-
-# Tag `main`
+# In some cases: Tag `main`
 
 This is only needed if `setuptools-scm` does not correctly identify the correct next development version on main. For example if the last release was 5.3.0 `setuptools-scm` should identify the main branch as some development version of 5.4.x (once a new commit has been added to main). However, if the changes for main are scheduled for 6.0.0 it will be necessary to add a tag to `main` to fix the version identification.
 
