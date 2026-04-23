@@ -21,14 +21,14 @@ https://readthedocs.org/projects/asdf/builds/
 
 # Prepare `main` for release
 
-The steps should be undertaken on the `main` branch:
-
-1. Update the project changelog using `towncrier`:
+1. Update the project changelog using `towncrier` supplying a version as there is not yet a tag:
     ```shell
-    towncrier build
+    towncrier build --version X.X.X
     ```
 
-2. Open a PR and containing those changes. Once the CI has passed and all branch protections have been resolved, merge the PR.
+2. Open a PR and containing those changes and start jwst and romancal regression tests with the PR.
+
+3. Once the CI and regression tests have passed and all branch protections have been resolved, merge the PR.
 
 # Create a release branch
 
@@ -84,13 +84,6 @@ $ git push upstream a.b.c
 
 The creation of the tag should have triggered the CI and Downstream workflows. Find the results [here](https://github.com/asdf-format/asdf/actions), and ensure all the relevant CI is passing before proceeding. In particular, pay close attention to any unexplained warnings or failures in the Downstream workflow, as this will indicate if the release will break something in one of our main downstream packages.
 
-## Run Regression Tests
-
-Once the release branch is situated, it's a good idea to confirm that our release candidate doesn't break other packages' regression tests. In particular, it is important to check the regression tests for: 
-
-- [jwst](https://github.com/spacetelescope/jwst)
-- [romancal](https://github.com/spacetelescope/romancal)
-
 # Publish Release
 
 We publish the `asdf` package on GitHub, PyPI and conda-forge.
@@ -127,9 +120,7 @@ Send a triumphant email to asdf-developers@googlegroups.com and asdf-users@googl
 
 # Tag `main`
 
-This step must be done **AFTER** the release is published (after the publish action runs) to avoid the likely situation for a new release where the head of main has the same commit as the new release branch. Tagging main prior to the release publish action running will create a development tag with the same commit hash as the new release tag and the action will incorrectly publish as a development release.
-
-If we're not already working on a later release in `main`, then we'll need to tag the `HEAD` of `main` with a development tag.  This allows the `setuptools-scm` to identify code installed from `main` as the latest version. For example if version `1.1.1` was released, add a `1.1.2.dev` tag.
+This is only needed if `setuptools-scm` does not correctly identify the correct next development version on main. For example if the last release was 5.3.0 `setuptools-scm` should identify the main branch as some development version of 5.4.x (once a new commit has been added to main). However, if the changes for main are scheduled for 6.0.0 it will be necessary to add a tag to `main` to fix the version identification.
 
 ```
 $ git fetch upstream
