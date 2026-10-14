@@ -154,3 +154,16 @@ This is particularly useful for functionality that will be reused across multipl
 The primary way to extend mkdocs itself is via its Hooks API.
 
 To do so, simply create a Python file which contains functions that match one or more [mkdocs events](https://properdocs.org/dev-guide/plugins/#events), then add the file to the `hooks` list in `properdocs.yml`.
+
+## Ecosystem
+
+### Mkdocs vs Properdocs vs Zensical
+
+Mkdocs is currently unmaintained. The original developer is apparently working on a Mkdocs 2.0 which is a complete rewrite and will not be backwards compatible.
+
+This document largely uses "Mkdocs" to refer to the documentation system for convenience, but technically we actually use [Properdocs](https://github.com/ProperDocs/properdocs). Properdocs is the maintained fork of mkdocs but is otherwise identical to Mkdocs 1.0.
+
+The likely long-term replacement for Mkdocs is [Zensical](https://zensical.org/), which is developed by the makers of `mkdocs-material` and `mkdocstrings-python`.
+Zensical is a completely new codebase but aims to be a drop-in replacement for Mkdocs 1.0.
+As of writing it seems to support almost all Mkdocs functionality. All major plugins are either supported or are directly implemented within Zensical.
+Currently the only blocker to porting to Zensical is that we use Mkdocs' hooks system, which Zensical does not yet support. Zensical plans to introduce a plugin system in the future, at which point we can probably switch over.
